@@ -1,0 +1,60 @@
+i<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Bilhetes Tipster</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; display: flex; flex-direction: column; align-items: center; padding: 15px; }
+        .container { background: #1e1e1e; padding: 20px; border-radius: 10px; width: 100%; max-width: 380px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #00ff88; margin-bottom: 15px; }
+        input, button { width: 100%; padding: 12px; margin: 5px 0; border-radius: 8px; border: none; box-sizing: border-box; font-size: 16px; }
+        input { background: #333; color: white; }
+        button { background: #00ff88; color: #121212; font-weight: bold; cursor: pointer; }
+        .bilhete-area { margin-top: 20px; background: #fff; color: #333; padding: 15px; border-radius: 8px; }
+        .header-bilhete { border-bottom: 2px dashed #ccc; padding-bottom: 10px; margin-bottom: 10px; text-align: center; font-weight: bold; }
+        .item-jogo { border-bottom: 1px solid #eee; padding: 10px 0; font-size: 14px; }
+        .item-jogo span { font-weight: bold; color: #27ae60; }
+        .total-odd { margin-top: 15px; font-size: 20px; font-weight: bold; text-align: right; color: #121212; border-top: 2px solid #333; padding-top: 10px; }
+        .btn-limpar { background: #ff4757; color: white; margin-top: 10px; font-size: 14px; padding: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Tipster Pro Builder</h2>
+        <input type="text" id="jogo" placeholder="Times (Ex: São Paulo x Mirassol)">
+        <input type="text" id="mercado" placeholder="Entrada (Ex: Empate ou SP)">
+        <input type="number" id="odd" step="0.01" placeholder="Odd (Ex: 1.50)">
+        <button onclick="adicionarJogo()">+ Adicionar à Múltipla</button>
+        <div id="bilhete" class="bilhete-area">
+            <div class="header-bilhete">💎 BILHETE VIP - <span id="data-atual"></span></div>
+            <div id="lista-jogos"></div>
+            <div class="total-odd">ODD TOTAL: <span id="odd-final">1.00</span></div>
+        </div>
+        <button class="btn-limpar" onclick="limparBilhete()">Limpar Bilhete</button>
+    </div>
+    <script>
+        let oddTotal = 1.00;
+        document.getElementById('data-atual').innerText = new Date().toLocaleDateString('pt-BR');
+        function adicionarJogo() {
+            const jogo = document.getElementById('jogo').value;
+            const mercado = document.getElementById('mercado').value;
+            const odd = parseFloat(document.getElementById('odd').value);
+            if (!jogo || !mercado || isNaN(odd)) return alert("Preencha os dados!");
+            oddTotal *= odd;
+            document.getElementById('odd-final').innerText = oddTotal.toFixed(2);
+            const lista = document.getElementById('lista-jogos');
+            const div = document.createElement('div');
+            div.className = 'item-jogo';
+            div.innerHTML = `✅ <strong>${jogo}</strong><br>📍 ${mercado} | Odd: <strong>${odd.toFixed(2)}</strong>`;
+            lista.appendChild(div);
+            document.getElementById('jogo').value = ''; document.getElementById('mercado').value = ''; document.getElementById('odd').value = '';
+        }
+        function limparBilhete() {
+            document.getElementById('lista-jogos').innerHTML = '';
+            document.getElementById('odd-final').innerText = '1.00';
+            oddTotal = 1.00;
+        }
+    </script>
+</body>
+</html>
